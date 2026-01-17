@@ -1,0 +1,14 @@
+runtime: node
+env: standard
+region: us-west
+
+env_vars:
+  NODE_ENV: production
+  PORT: 3001
+
+build:
+  builder: nix
+  buildpacks:
+    - pkgs.nodejs
+
+start: npm start

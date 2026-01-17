@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: inferno-dashboard
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: cd backend && npm install && cd ..
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        value: https://nightez.xyz/callback
+      - key: SESSION_SECRET
+        sync: false

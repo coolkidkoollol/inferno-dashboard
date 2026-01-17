@@ -1,0 +1,14 @@
+{
+  "name": "inferno-dashboard",
+  "version": "1.0.0",
+  "description": "INFERNO Discord Music Bot Web Dashboard",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "install-deps": "cd backend && npm install && cd ../frontend && npm install 2>/dev/null || true",
+    "dev": "cd backend && npm install && node server.js"
+  },
+  "keywords": ["discord", "music", "bot", "dashboard"],
+  "author": "",
+  "license": "MIT"
+}

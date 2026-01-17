@@ -1,0 +1,165 @@
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes emberPulse {
+    0%, 100% {
+        box-shadow: 0 0 40px var(--glow), inset 0 0 20px rgba(255, 42, 42, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 60px var(--glow), inset 0 0 30px rgba(255, 42, 42, 0.3);
+    }
+}
+
+@keyframes flameFlicker {
+    0%, 100% {
+        text-shadow: 0 0 20px var(--glow);
+    }
+    50% {
+        text-shadow: 0 0 30px var(--glow), 0 0 50px rgba(255, 106, 0, 0.8);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 40px var(--glow);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 60px var(--glow), 0 0 80px rgba(255, 106, 0, 0.6);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heatShimmer {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.1);
+    }
+}
+
+@keyframes emberWipe {
+    from {
+        clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+@keyframes flameSweep {
+    from {
+        clip-path: polygon(0 0, 0 0, 0 0, 0 100%);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+@keyframes sparkBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}
+
+@keyframes fireBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.page.enter {
+    animation: emberWipe 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page.exit {
+    animation: heatShimmer 0.4s cubic-bezier(0.4, 0, 0.2, 1) reverse;
+}
+
+.queue-item.new-item {
+    animation: slideUp 0.3s ease-out;
+}
+
+.search-result-card.appear {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.server-card.hover-effect:hover {
+    animation: pulseGlow 1s ease-in-out;
+}
+
+.btn.heat-pulse:active {
+    animation: pulseGlow 0.4s ease-out;
+}
+
+.ember-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 20% 50%, rgba(255, 42, 42, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 106, 0, 0.15) 0%, transparent 50%);
+    animation: fireBackground 15s ease infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
